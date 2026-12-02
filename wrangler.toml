@@ -10,4 +10,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "GESTURA_DB"
 database_name = "gestura-community"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "e15684cb-1dd5-49ba-b79b-0d887c33cddd"
