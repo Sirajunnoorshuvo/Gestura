@@ -1,0 +1,13 @@
+{
+  "name": "gestura-community-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create gestura-community",
+    "db:migrate": "wrangler d1 execute gestura-community --remote --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

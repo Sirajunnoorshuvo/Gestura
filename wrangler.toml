@@ -1,0 +1,13 @@
+name = "square-hill-248a"
+main = "src/worker.js"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "GESTURA_DB"
+database_name = "gestura-community"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
