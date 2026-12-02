@@ -1,0 +1,5 @@
+Gestura includes the MediaPipe Tasks Vision browser runtime, version 1.2.3.
+Copyright 2026 Google LLC.
+License: Apache License, Version 2.0.
+Source package: https://www.npmjs.com/package/@mediapipe/tasks-vision
+License text: https://www.apache.org/licenses/LICENSE-2.0

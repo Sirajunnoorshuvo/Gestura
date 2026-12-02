@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111027" />
+    <meta name="description" content="A private, on-device gesture and trained-phrase to Easy English project demo." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gestura" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Gestura · Sign to Easy English</title>
+  </head>
+  <body>
+    <div class="page-glow glow-one" aria-hidden="true"></div>
+    <div class="page-glow glow-two" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Gestura home">
+          <img src="./icons/icon.svg" width="42" height="42" alt="" />
+          <span>
+            <strong>Gestura</strong>
+            <small>SIGN · EASY ENGLISH</small>
+          </span>
+        </a>
+        <button class="text-button install-button header-install" id="install-button" type="button" hidden>
+          Install app
+        </button>
+      </header>
+
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> ON-DEVICE PROJECT DEMO</p>
+          <h1 id="hero-title">Scan. Sign.<br /><em>See Easy English.</em></h1>
+          <p class="lead">
+            Use one of 20 camera demo codes or teach this phone up to 40 phrase templates. Gestura shows a stable Easy English result on this device.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" id="start-camera" type="button">
+              <span class="button-icon" aria-hidden="true">⌁</span>
+              Open camera
+            </button>
+            <button class="secondary-button" id="open-guide" type="button">See 20 camera codes</button>
+            <button class="secondary-button" id="open-essentials" type="button">20 quick phrases</button>
+          </div>
+          <p class="browser-note" id="browser-note">
+            Android: Chrome works best · iPhone: use Safari
+          </p>
+        </div>
+
+        <aside class="trust-card" aria-label="Privacy and availability">
+          <div class="trust-mark" aria-hidden="true">⌁</div>
+          <div>
+            <strong>Camera stays under your control</strong>
+            <p>It starts only after you tap Open camera. This app does not record or upload your camera video.</p>
+          </div>
+          <div class="trust-stats">
+            <span><b>0</b> account</span>
+            <span><b>40</b> teachable phrases</span>
+            <span><b>~10</b> checks/sec</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="mode-card" aria-labelledby="mode-heading">
+        <div>
+          <p class="eyebrow">CHOOSE A RECOGNITION MODE</p>
+          <h2 id="mode-heading">Try 20 camera codes, then teach 40 phrases</h2>
+          <p id="mode-note">Demo Codes uses two generic hand poses to show one of 20 documented project prompts. Phrase mode learns samples recorded by the signer on this phone.</p>
+          <p class="phrase-library-status" id="phrase-library-status" aria-live="polite">Phrase Trainer: no trained phrases on this device yet.</p>
+        </div>
+        <div class="mode-actions" role="group" aria-label="Recognition mode">
+          <button class="mode-button active" id="mode-gestures" type="button" aria-pressed="true">20 demo codes</button>
+          <button class="mode-button" id="mode-phrases" type="button" aria-pressed="false">Trained phrases</button>
+          <button class="secondary-button phrase-lab-button" id="open-phrase-trainer" type="button">Teach phrases</button>
+          <button class="secondary-button phrase-lab-button community-lab-button" id="open-community-trainer" type="button">Community Trainer</button>
+        </div>
+      </section>
+
+      <section class="camera-card" id="camera-section" aria-labelledby="camera-heading">
+        <div class="camera-heading-row">
+          <div>
+            <p class="eyebrow" id="camera-mode-label">LIVE CAMERA · 20 DEMO CODES</p>
+            <h2 id="camera-heading">Show a two-pose demo code</h2>
+          </div>
+          <div class="camera-state" id="camera-state" aria-live="polite">
+            <span class="state-dot"></span>
+            <span id="camera-state-text">Camera is off</span>
+          </div>
+        </div>
+
+        <div class="camera-layout">
+          <div class="camera-stage" id="camera-stage">
+            <video id="camera" autoplay muted playsinline aria-label="Live camera preview"></video>
+            <canvas id="landmarks" aria-hidden="true"></canvas>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <span class="placeholder-glyph" aria-hidden="true">⌁</span>
+              <strong>Camera is ready when you are</strong>
+              <p>Tap Open camera, then allow camera access.</p>
+            </div>
+            <div class="training-overlay" id="training-overlay" hidden>
+              <p>PHRASE TRAINER</p>
+              <strong id="trainer-phrase-name">Choose a phrase</strong>
+              <span id="trainer-status">Record three clear samples for this phrase.</span>
+              <div class="trainer-overlay-actions">
+                <button class="primary-button compact-trainer" id="start-phrase-sample" type="button">Record sample</button>
+                <button class="secondary-button compact-trainer" id="cancel-phrase-training" type="button">Back to phrase library</button>
+              </div>
+            </div>
+            <div class="guide-frame" aria-hidden="true">
+              <span class="guide-corner top-left"></span>
+              <span class="guide-corner top-right"></span>
+              <span class="guide-corner bottom-left"></span>
+              <span class="guide-corner bottom-right"></span>
+              <p>KEEP HANDS INSIDE</p>
+            </div>
+            <div class="camera-tip" id="camera-tip">Good light · first pose → second pose</div>
+          </div>
+
+          <section class="translation-panel" aria-labelledby="translation-heading">
+            <div class="translation-topline">
+              <span class="demo-badge" id="recognition-badge">20 DEMO CODES</span>
+              <span class="confidence" id="confidence">WAITING</span>
+            </div>
+            <p class="translation-label" id="translation-heading">EASY ENGLISH</p>
+            <output class="translation-result" id="translation-result" aria-live="polite">Ready when you are</output>
+            <p class="source-label" id="source-label">Camera is off</p>
+            <div class="reading-progress" aria-label="Recognition progress">
+              <span id="progress-fill"></span>
+            </div>
+            <p class="reading-status" id="reading-status">Open the camera to begin.</p>
+            <div class="translation-actions">
+              <button class="control-button primary-control" id="pause-camera" type="button" disabled>Pause camera</button>
+              <button class="control-button" id="flip-camera" type="button" disabled>Flip</button>
+              <button class="control-button" id="speak-result" type="button" disabled>Speak</button>
+              <button class="control-button" id="copy-result" type="button" disabled>Copy</button>
+              <button class="control-button" id="clear-result" type="button" disabled>Clear</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-labelledby="flow-heading">
+        <div class="section-heading">
+          <p class="eyebrow">SIMPLE FLOW</p>
+          <h2 id="flow-heading">Try it in three small steps</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span>01</span>
+            <strong>Open camera</strong>
+            <p>Give your browser camera permission only when you are ready.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <strong>Show two listed poses</strong>
+            <p>Hold the first pose steady, then show the second pose in the same code.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <strong>Read or hear English</strong>
+            <p>We wait for repeated frames before showing the result.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="install-card" aria-labelledby="install-heading">
+        <div>
+          <p class="eyebrow">TAKE IT WITH YOU</p>
+          <h2 id="install-heading">Install for a quicker next launch</h2>
+          <p>It works immediately in the browser. Add it to your home screen afterwards if you want an app icon.</p>
+        </div>
+        <button class="primary-button compact-install" id="install-button-bottom" type="button">
+          How to install
+        </button>
+      </section>
+
+      <section class="scope-note" aria-labelledby="scope-heading">
+        <div class="scope-icon" aria-hidden="true">i</div>
+        <div>
+          <h2 id="scope-heading">A clear project boundary</h2>
+          <p>
+            Demo Codes maps 20 documented two-pose generic sequences to English project prompts. They are not International Sign. Phrase Trainer compares only with phrases taught on this phone by the signer. Results can be wrong. Do not use Gestura for emergency, medical, legal, or safety-critical communication.
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <span>Gestura · project demonstration</span>
+        <div class="footer-actions">
+          <button class="footer-link" id="open-guide-footer" type="button">20 camera codes</button>
+          <button class="footer-link" id="open-essentials-footer" type="button">20 quick phrases</button>
+          <button class="footer-link" id="open-phrase-trainer-footer" type="button">Phrase Trainer</button>
+          <button class="footer-link" id="open-community-trainer-footer" type="button">Community Trainer</button>
+        </div>
+      </footer>
+    </main>
+
+    <dialog class="sheet" id="guide-dialog" aria-labelledby="guide-title">
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <div>
+            <p class="eyebrow">CAMERA DEMO GUIDE</p>
+            <h2 id="guide-title">20 two-pose English codes</h2>
+          </div>
+          <button class="close-button" data-close="guide-dialog" type="button" aria-label="Close guide">×</button>
+        </div>
+        <p class="sheet-intro">For each prompt, hold the first generic pose steady until Gestura says “step 1 of 2”, then hold the second pose. These are documented project demo codes, not International Sign vocabulary.</p>
+        <div class="demo-code-list" id="demo-code-list" aria-label="Twenty camera demo codes"></div>
+        <button class="primary-button sheet-action" id="guide-start" type="button">Open demo camera</button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet essentials-sheet" id="essentials-dialog" aria-labelledby="essentials-title">
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <div>
+            <p class="eyebrow">READY WITHOUT TRAINING</p>
+            <h2 id="essentials-title">20 everyday English phrases</h2>
+          </div>
+          <button class="close-button" data-close="essentials-dialog" type="button" aria-label="Close quick phrases">×</button>
+        </div>
+        <p class="sheet-intro">Tap a card to put the phrase on screen, copy it, or speak it aloud. These are communication cards—not camera-recognised signs.</p>
+        <div class="essential-phrase-list" id="essential-phrase-list" aria-label="Twenty essential English phrase cards"></div>
+      </div>
+    </dialog>
+
+    <dialog class="sheet phrase-sheet" id="phrase-dialog" aria-labelledby="phrase-dialog-title">
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <div>
+            <p class="eyebrow">ON-DEVICE PHRASE TRAINER</p>
+            <h2 id="phrase-dialog-title">Teach this phone your demo phrases</h2>
+          </div>
+          <button class="close-button" data-close="phrase-dialog" type="button" aria-label="Close phrase trainer">×</button>
+        </div>
+        <p class="sheet-intro">Choose a phrase and record it three times with the same signer and camera. Gestura saves compact hand-landmark templates on this device—not a video—and compares future signs with those templates.</p>
+        <div class="trainer-profile">
+          <label for="speaker-name">Name for the “My name is …” result <span>(optional)</span></label>
+          <div>
+            <input id="speaker-name" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Amina" />
+            <button class="control-button" id="save-speaker-name" type="button">Save</button>
+          </div>
+        </div>
+        <div class="phrase-training-list" id="phrase-training-list" aria-live="polite"></div>
+        <div class="phrase-library-actions">
+          <button class="control-button" id="export-phrases" type="button">Download trainer backup</button>
+          <label class="control-button import-button" for="import-phrases">Import backup<input id="import-phrases" type="file" accept="application/json,.json" hidden /></label>
+          <button class="control-button danger-control" id="reset-phrases" type="button">Reset all phrases</button>
+        </div>
+        <p class="sheet-footnote">For the live test: choose <b>Trained phrases</b>, sign one trained phrase, then lower both hands out of the camera frame. The app will show a result only when the match is confident.</p>
+      </div>
+    </dialog>
+
+    <dialog class="sheet community-sheet" id="community-dialog" aria-labelledby="community-dialog-title">
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <div>
+            <p class="eyebrow">COMMUNITY TRAINER · REVIEW GATE</p>
+            <h2 id="community-dialog-title">Propose a sign, then let people review it</h2>
+          </div>
+          <button class="close-button" data-close="community-dialog" type="button" aria-label="Close community trainer">×</button>
+        </div>
+        <p class="sheet-intro">Gestura can check recording quality and consistency, but it cannot decide whether a sign is International Sign or whether its English meaning is correct. Every candidate stays <b>pending human review</b> until a qualified International Sign/Deaf reviewer approves it.</p>
+        <div class="review-flow" aria-label="Community review flow">
+          <span>1. Capture samples</span><span>2. Technical QC</span><span>3. IS reviewer approval</span><span>4. Community registry</span>
+        </div>
+        <div class="community-form">
+          <label for="community-sentence">English sentence to propose</label>
+          <input id="community-sentence" type="text" maxlength="96" placeholder="e.g. I need an interpreter" />
+          <label for="community-contributor">Non-personal contributor code</label>
+          <input id="community-contributor" type="text" maxlength="40" placeholder="e.g. signer-a" />
+          <button class="secondary-button community-code-button" id="save-community-contributor" type="button">Use this code for the next recording</button>
+          <label class="consent-check" for="community-consent">
+            <input id="community-consent" type="checkbox" />
+            <span>I agree to share compact hand-landmark motion templates for review. Gestura does not upload camera video from this form.</span>
+          </label>
+          <button class="primary-button" id="add-community-phrase" type="button">Add candidate and record</button>
+        </div>
+        <p class="community-status" id="community-status" aria-live="polite">Automated quality checks protect the data. A qualified International Sign reviewer must approve meaning before any public registry publish.</p>
+        <button class="secondary-button community-sync-button" id="sync-community-phrases" type="button">Refresh reviewed community signs</button>
+        <div class="community-phrase-list" id="community-phrase-list" aria-live="polite"></div>
+        <p class="sheet-footnote">For a community-ready phrase, collect at least three contributors with several natural examples each, test on signers not used in training, and obtain human review. Do not publish an unreviewed candidate as International Sign.</p>
+      </div>
+    </dialog>
+
+    <dialog class="sheet install-sheet" id="install-dialog" aria-labelledby="install-dialog-title">
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <div>
+            <p class="eyebrow">SAVE TO HOME SCREEN</p>
+            <h2 id="install-dialog-title">Install Gestura</h2>
+          </div>
+          <button class="close-button" data-close="install-dialog" type="button" aria-label="Close install help">×</button>
+        </div>
+        <div class="install-instructions">
+          <article>
+            <span class="platform-badge">ANDROID</span>
+            <h3>Install in Chrome</h3>
+            <p>Tap <b>Install app</b> when Chrome offers it. If it does not appear, open Chrome’s menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>
+          </article>
+          <article>
+            <span class="platform-badge">IPHONE</span>
+            <h3>Add it from Safari</h3>
+            <p>Open this page in <b>Safari</b>, tap <b>Share</b>, then choose <b>Add to Home Screen</b>. iPhone does not allow a website to install itself automatically.</p>
+          </article>
+        </div>
+        <p class="sheet-footnote">Tip: If a social app opened this page inside its own browser, use its menu to open it in Safari or Chrome first.</p>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
